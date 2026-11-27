@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="ExposéOne Showcase – interaktive Demo zur Erstellung von Immobilienexposés.">
+  <title>ExposéOne | Interaktive Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#start" aria-label="ExposéOne Demo Startseite">
+        <span class="brand-mark" aria-hidden="true">E<span>1</span></span>
+        <span>Exposé<span class="brand-accent">One</span><small>SHOWCASE / DEMO</small></span>
+      </a>
+      <span class="topbar-pill"><span class="status-dot"></span> Interaktive Produktdemo</span>
+    </header>
+
+    <main id="start">
+      <section class="intro" aria-labelledby="main-title">
+        <div class="intro-content">
+          <p class="eyebrow">IMMOBILIENMARKETING NEU GEDACHT</p>
+          <h1 id="main-title">Immobilienexposés.<br><span>Einfach. Professionell.</span></h1>
+          <p class="lead">Eine öffentliche Showcase-Anwendung: Erfasse beispielhafte Objektdaten, sieh die Vorschau direkt und speichere dein Musterexposé über die Druckfunktion als PDF.</p>
+          <div class="feature-row" aria-label="Demo-Funktionen">
+            <span>✓ Live-Vorschau</span><span>✓ Anpassbare Angaben</span><span>✓ PDF per Browserdruck</span>
+          </div>
+        </div>
+        <div class="intro-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+          <div class="visual-card"><div class="visual-card-top"></div><div class="visual-lines"><i></i><i></i><i></i></div></div>
+          <div class="visual-label">DIGITAL EXPOSE BUILDER</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Exposé-Generator">
+        <div class="editor-panel">
+          <div class="panel-heading"><div><p class="eyebrow">SCHRITT 01 / OBJEKTDATEN</p><h2>Exposé gestalten</h2></div><span class="step-tag">DEMO</span></div>
+          <p class="panel-help">Die Angaben dienen nur der Darstellung. Es werden keine Daten an einen Server übertragen.</p>
+          <form id="expose-form">
+            <div class="field"><label for="property-type">Immobilienart</label><select id="property-type" name="type"><option value="Wohnung">Wohnung</option><option value="Haus">Haus</option><option value="Gewerbe">Gewerbe</option><option value="Grundstück">Grundstück</option></select></div>
+            <div class="field"><label for="property-title">Objekttitel</label><input id="property-title" name="title" maxlength="90" required value="Stilvolle Eigentumswohnung" placeholder="z. B. Moderne Eigentumswohnung"></div>
+            <div class="field"><label for="property-location">Standort</label><input id="property-location" name="location" maxlength="90" required value="Düsseldorf · Nordrhein-Westfalen" placeholder="Stadt · Bundesland"></div>
+            <div class="field-grid">
+              <div class="field"><label for="property-area">Fläche (m²)</label><input id="property-area" name="area" inputmode="decimal" type="number" min="1" max="999999" step="0.01" value="112"></div>
+              <div class="field"><label for="property-rooms">Zimmer</label><input id="property-rooms" name="rooms" inputmode="decimal" type="number" min="0" max="999" step="0.5" value="3"></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="property-price">Kaufpreis (€)</label><input id="property-price" name="price" inputmode="decimal" type="number" min="0" max="999999999" step="1" value="425000"></div>
+              <div class="field"><label for="property-year">Baujahr</label><input id="property-year" name="year" inputmode="numeric" type="number" min="1800" max="2100" step="1" value="2018"></div>
+            </div>
+            <div class="field"><label for="property-description">Objektbeschreibung</label><textarea id="property-description" name="description" rows="5" maxlength="1200">Diese lichtdurchflutete Immobilie überzeugt durch eine durchdachte Raumaufteilung, großzügige Wohnbereiche und ein zeitgemäßes Wohngefühl. Die Angaben sind reine Beispieldaten für eine öffentliche Produktdemo.</textarea></div>
+            <div class="actions"><button type="button" id="reset-button" class="button button-secondary">Beispieldaten laden</button><button type="button" id="print-button" class="button button-primary">Als PDF speichern <span aria-hidden="true">↗</span></button></div>
+          </form>
+        </div>
+
+        <div class="preview-panel">
+          <div class="panel-heading"><div><p class="eyebrow">SCHRITT 02 / VORSCHAU</p><h2>Dein Exposé</h2></div><span class="live-tag"><span class="status-dot"></span> LIVE</span></div>
+          <article class="paper" id="print-area" aria-label="Immobilienexposé Vorschau">
+            <div class="paper-hero"><div class="paper-hero-top"><strong>Exposé<span>One</span></strong><small>BEISPIELEXPOSÉ</small></div><div class="architecture" aria-hidden="true"><div class="building building-back"></div><div class="building building-front"><div class="windows"></div></div><div class="ground"></div></div><div class="hero-caption"><span id="preview-type">WOHNUNG</span><h3 id="preview-title">Stilvolle Eigentumswohnung</h3><p id="preview-location">Düsseldorf · Nordrhein-Westfalen</p></div></div>
+            <div class="paper-body"><div class="paper-section-title">IMMOBILIE IM ÜBERBLICK <span>01 / 02</span></div><div class="stats-grid"><div class="stat"><span>Wohn- / Nutzfläche</span><strong id="preview-area">112 m²</strong></div><div class="stat"><span>Zimmer</span><strong id="preview-rooms">3</strong></div><div class="stat"><span>Baujahr</span><strong id="preview-year">2018</strong></div></div><div class="price-row"><span>KAUFPREIS</span><strong id="preview-price">425.000 €</strong></div><div class="paper-section-title second">OBJEKTBESCHREIBUNG <span>02 / 02</span></div><p id="preview-description" class="description">Diese lichtdurchflutete Immobilie überzeugt durch eine durchdachte Raumaufteilung, großzügige Wohnbereiche und ein zeitgemäßes Wohngefühl.</p><div class="paper-footer"><span>EXPOSÉONE · PUBLIC SHOWCASE</span><span>DEMO – KEIN REALES ANGEBOT</span></div></div>
+          </article>
+          <p class="preview-hint">Hinweis: Dieses Showcase ist keine vollständige Version von ExposéOne. Alle Daten werden ausschließlich im Browser verarbeitet.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>© <span id="copyright-year">2026</span> ExposéOne · Independent showcase</span><span>Ohne Tracking · Ohne API-Schlüssel · Ohne Backend</span></footer>
+  </div>
+</body>
+</html>
